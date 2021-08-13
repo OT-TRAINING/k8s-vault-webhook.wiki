@@ -82,6 +82,24 @@ kubectl get pods -n <YOUR-NAMESPACE-NAME>
 ```
 
 ![](https://github.com/OT-TRAINING/k8s-vault-webhook/blob/main/1.png)
- 
-Now it's time to test if everything is working as expected or not and if we are able to see `"MYSQL_ROOT_PASSWORD"` in Environment.
+
+Now let's try to get inside the mysql pod and see if the AWS Secret Manager's password is working fine or not.
+
+```bash
+kubectl -n vault exec -it k8s-aws-mysql-5d7c444b48-jclf4 \
+    -- mysql -u root -pawspassword -e "show databases;"
+```
+
+![](https://github.com/OT-TRAINING/k8s-vault-webhook/blob/main/2.png)
+
+Also, try to check the value in environment variable of MySQL pod.
+
+```bash
+kubectl -n vault exec -it k8s-aws-mysql-5d7c444b48-jclf4 \
+    -- env | grep ROOT
+```
+
+![](https://github.com/OT-TRAINING/k8s-vault-webhook/blob/main/3.png)
+
+**THANK YOU**
 
