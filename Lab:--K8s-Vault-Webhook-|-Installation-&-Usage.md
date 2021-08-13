@@ -34,6 +34,51 @@ As there is already credentials has been created but still if you want to look t
 
 Now, Let's prepare the manifest where we will be using `IAM ROLE ARN` to fetch our CREDS those we stored in `AWS Secret Manager`.
 
+```bash
+$ cat << EOF > ./aws-mysql.yaml
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: k8s-aws-mysql
+  labels:
+    app: k8s-aws-mysql
+spec:
+  selector:
+    matchLabels:
+      app: k8s-aws-mysql
+      tier: mysql
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: k8s-aws-mysql
+        tier: mysql
+      annotations:
+        aws.opstree.secret.manager/enabled: "true"
+        aws.opstree.secret.manager/region: "us-west-2"
+        # Use this role-arn if cluster is configured in AWS
+        aws.opstree.secret.manager/role-arn: "arn:aws:iam::702037529261:role/secret-manager-role"
+        aws.opstree.secret.manager/secret-name: "test-secret"
+    spec:
+      containers:
+      - image: opstree/mysql:latest
+        name: mysql
+        ports:
+        - containerPort: 3306
+          name: mysql
+EOF
+```
 
+If you will read the YAML file then you will see that we have added `ROLE-ARN` so that it can fetch the secret from `AWS Secret Manager`.
 
+Now you will see that POD has been started successfully.
+
+```bash
+kubectl get pods -n <YOUR-NAMESPACE-NAME>
+```
+
+[]()
+ 
 #### Deploy the manifest, the get inside the pod and try to see if you are able to see MYSQL_ROOT_PASSWORD in the environment variables. Also, try to access the MYSQL with the password called <team-name>awssecretmanager.
