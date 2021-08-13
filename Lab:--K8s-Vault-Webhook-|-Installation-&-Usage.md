@@ -22,7 +22,7 @@ For Installation of `k8s-vault-webhook` on your NS, you can follow the mentioned
 
 * [k8s-vault-webhook-installation](https://ot-container-kit.github.io/k8s-vault-webhook/guide/installation.html)
 
-**NOTE: Make sure you are updating the namespace name from `vault` to <YOUE-NS-NAME>.**
+**NOTE: Make sure you are updating the namespace name from `vault` to `YOUR-NAMESPACE-NAME`.**
 
 #### There is an already credential created in AWS Secret Manager with your <team-name> and it has a key called- “MYSQL_ROOT_PASSWORD”.
 
