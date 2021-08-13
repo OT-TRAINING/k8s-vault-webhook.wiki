@@ -16,6 +16,7 @@ First create the namespace with your name or your team name.
 
 ```bash
 kubectl create namespace <YOUR-NAME>
+```
 
 For Installation of `k8s-vault-webhook` on your NS, you can follow the mentioned documentation link. 
 
