@@ -73,12 +73,15 @@ EOF
 
 If you will read the YAML file then you will see that we have added `ROLE-ARN` so that it can fetch the secret from `AWS Secret Manager`.
 
-Now you will see that POD has been started successfully.
+#### Deploy the manifest, the get inside the pod and try to see if you are able to see MYSQL_ROOT_PASSWORD in the environment variables. Also, try to access the MYSQL with the password called <team-name>awssecretmanager.
+
+Now deplot the manifest and you will see that POD has been started successfully.
 
 ```bash
 kubectl get pods -n <YOUR-NAMESPACE-NAME>
 ```
 
-[]()
+![](https://github.com/OT-TRAINING/k8s-vault-webhook/blob/main/1.png)
  
-#### Deploy the manifest, the get inside the pod and try to see if you are able to see MYSQL_ROOT_PASSWORD in the environment variables. Also, try to access the MYSQL with the password called <team-name>awssecretmanager.
+Now it's time to test if everything is working as expected or not and if we are able to see `"MYSQL_ROOT_PASSWORD"` in Environment.
+
